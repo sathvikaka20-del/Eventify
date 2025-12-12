@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eventify — Community Events</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">E</div>
+        <div>
+          <h1>Eventify</h1>
+          <p class="lead">Browse community events, register, and stay connected</p>
+        </div>
+      </div>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search events or location" />
+        <select id="category">
+          <option value="all">All categories</option>
+          <option value="music">Music</option>
+          <option value="tech">Tech</option>
+          <option value="sports">Sports</option>
+          <option value="community">Community</option>
+        </select>
+        <button class="btn" id="openAdd">Add Event</button>
+      </div>
+    </header>
+
+    <main>
+      <aside class="panel">
+        <h3>Upcoming events</h3>
+        <div class="filters">
+          <small class="muted">Use search and category filters to explore events.</small>
+          <div class="event-list" id="eventList"></div>
+        </div>
+      </aside>
+
+      <section>
+        <div class="panel">
+          <div class="topbar">
+            <div>
+              <strong id="monthLabel"></strong>
+              <div id="subLabel" class="sub"></div>
+            </div>
+
+            <div class="nav-btns">
+              <button class="ghost" id="prev">◀</button>
+              <button class="ghost" id="next">▶</button>
+            </div>
+          </div>
+
+          <div class="calendar" id="calendar"></div>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <h3>Your registrations</h3>
+          <div id="registrations" class="regs">No registrations yet.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Simple demo built with HTML, CSS & JavaScript (LocalStorage based)</small>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <h3 id="modalTitle">Add Event</h3>
+      <form id="eventForm">
+        <input id="title" placeholder="Event title" required />
+        <input id="date" type="date" required />
+        <input id="time" type="time" />
+        <input id="location" placeholder="Location" />
+        <select id="cat">
+          <option value="community">Community</option>
+          <option value="music">Music</option>
+          <option value="tech">Tech</option>
+          <option value="sports">Sports</option>
+        </select>
+        <textarea id="desc" rows="3" placeholder="Short description"></textarea>
+
+        <div class="modal-actions">
+          <button type="button" class="ghost" id="cancel">Cancel</button>
+          <button class="btn" type="submit" id="save">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
